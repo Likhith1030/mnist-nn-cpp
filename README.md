@@ -36,10 +36,18 @@ mnist-nn-cpp/
 │   ├── network.cpp       # Forward pass, backprop, SGD, save/load
 │   └── main.cpp          # Training loop, evaluation, predictions
 ├── data/                 # MNIST binary files go here (git-ignored)
+├── download_mnist.py     # Download MNIST via torchvision
+├── pyproject.toml
 ├── Makefile
-├── download_mnist.sh     # Fetch + decompress MNIST
 └── README.md
 ```
+
+---
+
+## Requirements
+
+- **C++17** compiler (g++ or clang++)
+- **[uv](https://github.com/astral-sh/uv)** — Python package manager (`torchvision` is installed automatically)
 
 ---
 
@@ -47,8 +55,7 @@ mnist-nn-cpp/
 
 ### 1. Download MNIST data
 ```bash
-chmod +x download_mnist.sh
-./download_mnist.sh
+uv run python download_mnist.py
 ```
 
 ### 2. Build
@@ -63,7 +70,7 @@ make
 ./mnist_nn /path/to/data
 ```
 
-A single command also does all three:
+A single command does all three (download → build → run):
 ```bash
 make run
 ```

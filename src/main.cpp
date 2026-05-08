@@ -48,7 +48,7 @@ static Matrix gather_cols(const Matrix& M, const std::vector<int>& idx,
 int main(int argc, char* argv[]) {
 
     // ── Parse optional data directory arg ────
-    std::string data_dir = "data";
+    std::string data_dir = "data/MNIST/raw";
     if (argc > 1) data_dir = argv[1];
 
     std::string train_images = data_dir + "/train-images-idx3-ubyte";
@@ -76,7 +76,7 @@ int main(int argc, char* argv[]) {
         test  = mnist::load(test_images,  test_labels);
     } catch (const std::exception& e) {
         std::cerr << "\n[ERROR] " << e.what() << "\n"
-                  << "Run './download_mnist.sh' first to fetch the data.\n";
+                  << "Run 'uv run python download_mnist.py' first to fetch the data.\n";
         return 1;
     }
     std::cout << "  Train samples : " << train.n_samples << "\n"
